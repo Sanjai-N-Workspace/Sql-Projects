@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ track.title }}</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <a class="back" href="/">Back</a>
+      <header class="hero">
+        <h1>{{ track.title }}</h1>
+        <p class="meta">{{ track.artist }} · {{ track.year }}</p>
+        <p class="license">License: {{ track.license_name }}</p>
+      </header>
+
+      {% if audio_exists %}
+        <audio controls class="player">
+          <source src="/audio/{{ track.filename }}" />
+          Your browser does not support the audio element.
+        </audio>
+      {% else %}
+        <p class="empty">
+          Audio file missing. Put {{ track.filename }} inside data/audio/.
+        </p>
+      {% endif %}
+    </main>
+  </body>
+</html>

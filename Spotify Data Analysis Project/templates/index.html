@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tamil Open Access Player</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <h1>Tamil Open Access Player</h1>
+        <p>Only tracks with explicit open licenses (CC BY/CC0/CC BY-SA).</p>
+      </header>
+
+      <form class="filters" method="get" action="/">
+        <input type="text" name="q" placeholder="Search title or artist" />
+        <input type="number" name="year_from" placeholder="From year" />
+        <input type="number" name="year_to" placeholder="To year" />
+        <button type="submit">Filter</button>
+      </form>
+
+      <section class="list">
+        {% if tracks %}
+          {% for track in tracks %}
+            <article class="card">
+              <h2>{{ track.title }}</h2>
+              <p class="meta">{{ track.artist }} · {{ track.year }}</p>
+              <p class="license">License: {{ track.license_name }}</p>
+              <a class="btn" href="/track/{{ track.track_id }}">Open</a>
+            </article>
+          {% endfor %}
+        {% else %}
+          <p class="empty">No tracks found. Add rows to data/tracks.csv.</p>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>
